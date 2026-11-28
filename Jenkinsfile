@@ -12,12 +12,12 @@
             parallel {
                 stage('Pylint Code Quality') {
                     steps {
-                        bat 'pylint --rcfile=.pylintrc --exit-zero app.py'
+                        bat '"C:\\msys64\\ucrt64\\bin\\python.exe" -m pylint --rcfile=.pylintrc --exit-zero app.py'
                     }
                 }
                 stage('Security & Syntax Check') {
                     steps {
-                        bat 'python -m py_compile app.py'
+                        bat '"C:\\msys64\\ucrt64\\bin\\python.exe" -m py_compile app.py'
                         echo "Branch ${env.BRANCH_NAME ?: 'main'} checked successfully"
                     }
                 }
